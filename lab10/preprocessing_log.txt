@@ -1,0 +1,21 @@
+Lab 10 - Preprocessing Log
+Muhammad Awais - Roll No. 253
+
+Dataset: Students Performance in Exams
+Source: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams
+Target column: math score
+
+Rows before cleaning: 1000
+Rows after cleaning: 1000
+Columns before encoding: 8
+Columns after encoding: 15
+
+Changes made:
+1. I made a copy of the raw data so the original CSV file remained unchanged.
+2. I removed exact duplicate rows. The duplicate count was 0, so no row was removed.
+3. I checked missing values. Every column had 0 missing values. In the code, missing score values are filled with the median of that column if any are present.
+4. The score columns were already numeric. I kept them as integer type.
+5. I encoded the five categorical columns using get_dummies with drop_first=True, so the data can be used by a machine learning model later.
+6. I saved the processed data as StudentsPerformance_cleaned.csv. The raw file StudentsPerformance.csv was kept separate and unchanged.
+
+One math score is 0. I kept that row because it may be a real result and deleting it without a clear reason would not be correct.
