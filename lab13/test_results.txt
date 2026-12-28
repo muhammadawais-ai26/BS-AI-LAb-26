@@ -1,0 +1,15 @@
+Lab 13 - Flask App Test Results
+
+Test 1 (valid input)
+Class: 1, Sex: female, Age: 29, Siblings/Spouses: 0, Parents/Children: 0
+Fare: 71.28, Embarked: C
+Prediction: Survived
+
+Test 2 (valid input)
+Class: 3, Sex: male, Age: 24, Siblings/Spouses: 2, Parents/Children: 0
+Fare: 24.15, Embarked: S
+Prediction: Did not survive
+
+Test 3 (invalid input)
+Age: -5
+Result: error message shown - Age must be between 0 and 100.
