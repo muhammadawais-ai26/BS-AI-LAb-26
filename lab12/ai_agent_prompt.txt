@@ -1,0 +1,14 @@
+Create a simple single-page Flask web application in Python for my student performance project.
+
+Dataset: Students Performance in Exams from Kaggle (https://www.kaggle.com/datasets/spscientist/students-performance-in-exams). In Lab 10 I cleaned this dataset and in Lab 11 I trained a Linear Regression model to predict the target column "math score". The trained model is saved in a file named math_score_model.pkl.
+
+The model expects these 14 features in this order: reading score, writing score, gender_male, race/ethnicity_group B, race/ethnicity_group C, race/ethnicity_group D, race/ethnicity_group E, parental level of education_bachelor's degree, parental level of education_high school, parental level of education_master's degree, parental level of education_some college, parental level of education_some high school, lunch_standard, test preparation course_none. The categorical columns were one-hot encoded with drop_first=True, so female, group A, associate's degree, free/reduced lunch and completed preparation are the base categories with all zeros.
+
+Requirements for the app:
+1. Load math_score_model.pkl once with joblib when the app starts. Do not train the model again.
+2. Show one page with input fields for gender, race/ethnicity, parental level of education, lunch, test preparation course, reading score and writing score. Use dropdowns for the categorical fields with the same values as the dataset.
+3. Add a Predict button. When it is clicked, convert the form values into the 14 model features in the correct order, call model.predict() and show the predicted math score clearly on the same page.
+4. Validate the inputs. Reading and writing scores must be numbers between 0 and 100. If the input is invalid, show a helpful error message instead of crashing.
+5. Write on the page that the prediction is a model estimate, not a guaranteed score.
+6. Keep the code simple and easy to explain. No comments in the code. Use one app.py file and one templates/index.html file.
+7. Give me a requirements.txt file and tell me the command to run the app locally.

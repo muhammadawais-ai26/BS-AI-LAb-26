@@ -1,0 +1,17 @@
+Lab 12 - Flask App Test Results
+
+Test 1 (valid input)
+Gender: female, Race/Ethnicity: group B, Parental education: bachelor's degree
+Lunch: standard, Test preparation: completed
+Reading score: 72, Writing score: 74
+Predicted math score: 62.82
+
+Test 2 (valid input)
+Gender: male, Race/Ethnicity: group C, Parental education: high school
+Lunch: free/reduced, Test preparation: none
+Reading score: 50, Writing score: 48
+Predicted math score: 52.31
+
+Test 3 (invalid input)
+Reading score: 150, Writing score: 70
+Result: error message shown - Reading and writing scores must be between 0 and 100.
