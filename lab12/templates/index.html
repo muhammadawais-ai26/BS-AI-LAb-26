@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Math Score Prediction</title>
+<style>
+body { font-family: Arial, sans-serif; background: #eef1f5; margin: 0; }
+.header { background: #1f3a5f; color: white; padding: 22px 20px; text-align: center; }
+.header h1 { margin: 0; font-size: 26px; }
+.header p { margin: 6px 0 0; font-size: 14px; color: #cfdaea; }
+.box { max-width: 640px; margin: 28px auto; background: white; padding: 26px 30px; border-radius: 10px; box-shadow: 0 3px 12px rgba(0,0,0,0.10); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+label { display: block; margin-top: 15px; font-size: 14px; font-weight: bold; color: #333; }
+input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #c6ced8; border-radius: 6px; box-sizing: border-box; font-size: 14px; background: #fbfcfe; }
+input:focus, select:focus { outline: none; border-color: #1f3a5f; }
+button { width: 100%; margin-top: 24px; padding: 13px; background: #1f3a5f; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+button:hover { background: #2a4d7a; }
+.result { margin-top: 22px; padding: 18px; background: #eaf4ec; border: 1px solid #b9d8c0; border-radius: 8px; text-align: center; }
+.result .label { font-size: 14px; color: #3c5a44; }
+.result .score { font-size: 36px; font-weight: bold; color: #1e5c33; margin-top: 4px; }
+.error { margin-top: 22px; padding: 15px; background: #fbeaea; border: 1px solid #efc2c2; border-radius: 8px; font-size: 15px; color: #8a1f1f; text-align: center; }
+.note { margin-top: 18px; font-size: 12.5px; color: #777; text-align: center; }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .box { margin: 16px; } }
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Math Score Prediction</h1>
+<p>Students Performance Dataset - Linear Regression Model</p>
+</div>
+<div class="box">
+<form method="post">
+<div class="grid">
+<div>
+<label>Gender</label>
+<select name="gender">
+<option value="female" {% if values.get('gender') == 'female' %}selected{% endif %}>Female</option>
+<option value="male" {% if values.get('gender') == 'male' %}selected{% endif %}>Male</option>
+</select>
+</div>
+<div>
+<label>Race / Ethnicity</label>
+<select name="race">
+{% for option in ['group A', 'group B', 'group C', 'group D', 'group E'] %}
+<option value="{{ option }}" {% if values.get('race') == option %}selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select>
+</div>
+<div>
+<label>Parental Level of Education</label>
+<select name="education">
+{% for option in ["associate's degree", "bachelor's degree", "high school", "master's degree", "some college", "some high school"] %}
+<option value="{{ option }}" {% if values.get('education') == option %}selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select>
+</div>
+<div>
+<label>Lunch</label>
+<select name="lunch">
+<option value="free/reduced" {% if values.get('lunch') == 'free/reduced' %}selected{% endif %}>Free / Reduced</option>
+<option value="standard" {% if values.get('lunch') == 'standard' %}selected{% endif %}>Standard</option>
+</select>
+</div>
+<div>
+<label>Test Preparation Course</label>
+<select name="preparation">
+<option value="completed" {% if values.get('preparation') == 'completed' %}selected{% endif %}>Completed</option>
+<option value="none" {% if values.get('preparation') == 'none' %}selected{% endif %}>None</option>
+</select>
+</div>
+<div>
+<label>Reading Score (0 to 100)</label>
+<input type="text" name="reading_score" value="{{ values.get('reading_score', '') }}" placeholder="e.g. 72" required>
+</div>
+<div>
+<label>Writing Score (0 to 100)</label>
+<input type="text" name="writing_score" value="{{ values.get('writing_score', '') }}" placeholder="e.g. 74" required>
+</div>
+</div>
+<button type="submit">Predict Math Score</button>
+</form>
+{% if prediction is not none %}
+<div class="result">
+<div class="label">Predicted Math Score</div>
+<div class="score">{{ prediction }}</div>
+</div>
+{% endif %}
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+<p class="note">This prediction is an estimate from the trained model, not a guaranteed score.</p>
+</div>
+</body>
+</html>
