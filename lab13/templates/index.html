@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Titanic Survival Prediction</title>
+<style>
+body { font-family: Arial, sans-serif; background: #eef1f5; margin: 0; }
+.header { background: #1f3a5f; color: white; padding: 22px 20px; text-align: center; }
+.header h1 { margin: 0; font-size: 26px; }
+.header p { margin: 6px 0 0; font-size: 14px; color: #cfdaea; }
+.box { max-width: 640px; margin: 28px auto; background: white; padding: 26px 30px; border-radius: 10px; box-shadow: 0 3px 12px rgba(0,0,0,0.10); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+label { display: block; margin-top: 15px; font-size: 14px; font-weight: bold; color: #333; }
+input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #c6ced8; border-radius: 6px; box-sizing: border-box; font-size: 14px; background: #fbfcfe; }
+input:focus, select:focus { outline: none; border-color: #1f3a5f; }
+button { width: 100%; margin-top: 24px; padding: 13px; background: #1f3a5f; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+button:hover { background: #2a4d7a; }
+.result { margin-top: 22px; padding: 18px; background: #eaf4ec; border: 1px solid #b9d8c0; border-radius: 8px; text-align: center; }
+.result .label { font-size: 14px; color: #3c5a44; }
+.result .score { font-size: 30px; font-weight: bold; color: #1e5c33; margin-top: 4px; }
+.error { margin-top: 22px; padding: 15px; background: #fbeaea; border: 1px solid #efc2c2; border-radius: 8px; font-size: 15px; color: #8a1f1f; text-align: center; }
+.note { margin-top: 18px; font-size: 12.5px; color: #777; text-align: center; }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .box { margin: 16px; } }
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Titanic Survival Prediction</h1>
+<p>Titanic Dataset - Decision Tree Model</p>
+</div>
+<div class="box">
+<form method="post">
+<div class="grid">
+<div>
+<label>Passenger Class</label>
+<select name="pclass">
+<option value="1" {% if values.get('pclass') == '1' %}selected{% endif %}>1st Class</option>
+<option value="2" {% if values.get('pclass') == '2' %}selected{% endif %}>2nd Class</option>
+<option value="3" {% if values.get('pclass') == '3' %}selected{% endif %}>3rd Class</option>
+</select>
+</div>
+<div>
+<label>Sex</label>
+<select name="sex">
+<option value="female" {% if values.get('sex') == 'female' %}selected{% endif %}>Female</option>
+<option value="male" {% if values.get('sex') == 'male' %}selected{% endif %}>Male</option>
+</select>
+</div>
+<div>
+<label>Age</label>
+<input type="text" name="age" value="{{ values.get('age', '') }}" placeholder="e.g. 29" required>
+</div>
+<div>
+<label>Siblings / Spouses on Board</label>
+<input type="text" name="sibsp" value="{{ values.get('sibsp', '') }}" placeholder="e.g. 0" required>
+</div>
+<div>
+<label>Parents / Children on Board</label>
+<input type="text" name="parch" value="{{ values.get('parch', '') }}" placeholder="e.g. 0" required>
+</div>
+<div>
+<label>Fare</label>
+<input type="text" name="fare" value="{{ values.get('fare', '') }}" placeholder="e.g. 71.28" required>
+</div>
+<div>
+<label>Port of Embarkation</label>
+<select name="embarked">
+<option value="C" {% if values.get('embarked') == 'C' %}selected{% endif %}>Cherbourg (C)</option>
+<option value="Q" {% if values.get('embarked') == 'Q' %}selected{% endif %}>Queenstown (Q)</option>
+<option value="S" {% if values.get('embarked') == 'S' %}selected{% endif %}>Southampton (S)</option>
+</select>
+</div>
+</div>
+<button type="submit">Predict Survival</button>
+</form>
+{% if prediction %}
+<div class="result">
+<div class="label">Model Prediction</div>
+<div class="score">{{ prediction }}</div>
+</div>
+{% endif %}
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+<p class="note">This is a model estimate based on historical data, not a certain outcome about a real person.</p>
+</div>
+</body>
+</html>
